@@ -1,0 +1,39 @@
+@UserManagementAPI_HostAddress = http://localhost:5155
+@ApiKey = TechHiveSecretKey123
+
+### Get all users
+GET {{UserManagementAPI_HostAddress}}/users
+X-Api-Key: {{ApiKey}}
+
+### Get user by ID
+GET {{UserManagementAPI_HostAddress}}/users/1
+X-Api-Key: {{ApiKey}}
+
+### Create a new user
+POST {{UserManagementAPI_HostAddress}}/users
+Content-Type: application/json
+X-Api-Key: {{ApiKey}}
+
+{
+  "name": "Charlie Brown",
+  "email": "charlie@techhive.com",
+  "department": "Finance"
+}
+
+### Update an existing user
+PUT {{UserManagementAPI_HostAddress}}/users/1
+Content-Type: application/json
+X-Api-Key: {{ApiKey}}
+
+{
+  "name": "Alice Johnson",
+  "email": "alice@techhive.com",
+  "department": "Platform Engineering"
+}
+
+### Delete a user
+DELETE {{UserManagementAPI_HostAddress}}/users/2
+X-Api-Key: {{ApiKey}}
+
+### Unauthorized request (missing API key)
+GET {{UserManagementAPI_HostAddress}}/users
